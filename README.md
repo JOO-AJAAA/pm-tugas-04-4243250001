@@ -3,11 +3,9 @@
 Tugas ini merupakan implementasi simulasi sistem manajemen parkir berbasis command-line (Console) menggunakan bahasa pemrograman Dart. Program ini menerapkan prinsip Pemrograman Berorientasi Objek (OOP) dan Asynchronous Programming.
 
 ## A. Identitas
-* **Nama:** [Isi Nama Lengkap Kamu]
-* **NIM:** [Isi NIM Kamu]
-* **Kelas:** [Isi Kelas Kamu, misal: IF-45-01]
-* **Mata Kuliah:** Pemrograman Mobile (Pertemuan 4)
-
+* **Nama:** Yohanes Gerardus Haga Zai
+* **NIM:** 4243250001
+* **Kelas:** PSIK 24C
 ---
 
 ## B. Diagram Kelas Sederhana
