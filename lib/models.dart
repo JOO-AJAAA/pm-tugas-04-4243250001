@@ -2,17 +2,21 @@ abstract class Kendaraan {
   final String plat;
   final DateTime waktuMasuk;
 
-  Kendaraan({required this.plat, required this.waktuMasuk});
+  // Constructor menggunakan positional parameters (tanpa kurung kurawal {})
+  Kendaraan(this.plat, this.waktuMasuk);
 
+  // Getter abstrak yang wajib diimplementasikan oleh subclass
   String get jenis;
   double get tarifPerJam;
 
-  // Method untuk menghitung biaya dengan pembulatan ke atas
+  // Method untuk menghitung biaya dengan pembulatan ke atas, minimal 1 jam
   double biaya(DateTime keluar) {
     Duration selisih = keluar.difference(waktuMasuk);
     
+    // Konversi ke jam dan lakukan pembulatan ke atas
     int durasiJam = (selisih.inMinutes / 60).ceil();
     
+    // Minimal parkir dihitung 1 jam
     if (durasiJam < 1) {
       durasiJam = 1;
     }
@@ -32,7 +36,7 @@ mixin Berlangganan on Kendaraan {
 
 // Subclass 1: Motor
 class Motor extends Kendaraan {
-  Motor(String plat, DateTime waktuMasuk) : super(plat: plat, waktuMasuk: waktuMasuk);
+  Motor(super.plat, super.waktuMasuk);
 
   @override
   String get jenis => 'Motor';
@@ -43,7 +47,7 @@ class Motor extends Kendaraan {
 
 // Subclass 2: Mobil
 class Mobil extends Kendaraan {
-  Mobil(String plat, DateTime waktuMasuk) : super(plat: plat, waktuMasuk: waktuMasuk);
+  Mobil(super.plat, super.waktuMasuk);
 
   @override
   String get jenis => 'Mobil';
@@ -54,7 +58,7 @@ class Mobil extends Kendaraan {
 
 // Subclass 3: Truk
 class Truk extends Kendaraan {
-  Truk(String plat, DateTime waktuMasuk) : super(plat: plat, waktuMasuk: waktuMasuk);
+  Truk(super.plat, super.waktuMasuk);
 
   @override
   String get jenis => 'Truk';
@@ -65,7 +69,7 @@ class Truk extends Kendaraan {
 
 // Subclass Tambahan: Mobil yang menggunakan Mixin Berlangganan
 class MobilMember extends Mobil with Berlangganan {
-  MobilMember(String plat, DateTime waktuMasuk) : super(plat, waktuMasuk);
+  MobilMember(super.plat, super.waktuMasuk);
 
   @override
   String get jenis => 'Mobil (Member Berlangganan)';
